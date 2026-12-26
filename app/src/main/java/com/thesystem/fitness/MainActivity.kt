@@ -260,7 +260,7 @@ private fun ProgressScreen(store: LocalStore, refresh: Int) {
         } }
         item { Text("SESSION HISTORY", color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp, modifier = Modifier.padding(horizontal = 20.dp)) }
         if (h.length() == 0) item { PanelCard(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) { Text("No completed sessions yet. Your first quest starts the record.", color = Muted, fontSize = 12.sp) } }
-        else items((0 until h.length()).toList().reversed()) { i -> val item = h.optJSONObject(i); if (item != null) PanelCard(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("${item.optString("workout")} · ${item.optString("name")}", color = White, fontWeight = FontWeight.Bold); Text("+${item.optInt("xp")} XP", color = Cyan, fontWeight = FontWeight.Bold) }; Text("${item.optString("date")}  ·  ${item.optInt("done")}/${item.optInt("total")} exercises", color = Muted, fontSize = 11.sp) } } }
+        else items((0 until h.length()).toList().reversed()) { i -> val item = h.optJSONObject(i); if (item != null) PanelCard(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("${item.optString("workout")} · ${item.optString("name")}", color = White, fontWeight = FontWeight.Bold); Text("+${item.optInt("xp")} XP", color = Cyan, fontWeight = FontWeight.Bold) }; Text("${item.optString("date")}  ·  ${item.optInt("done")}/${item.optInt("total")} exercises", color = Muted, fontSize = 11.sp) } }
     }
 }
 
